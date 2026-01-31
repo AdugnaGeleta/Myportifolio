@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero reveal">
+    <span class="highlight">Hi, my name is</span>
+    <h1>AD_AD.</h1>
+    <h1><span>I build things for the web.</span></h1>
+    <p>
+        I’m a software engineer specializing in building (and occasionally designing)
+        exceptional digital experiences. Currently, I’m focused on building accessible,
+        human-centered products.
+    </p>
+    <div>
+        <a href="/projects" class="btn">Check out my work!</a>
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="section-title">
+        <h2>About Me</h2>
+    </div>
+    <div class="about-content">
+        <div class="about-text">
+            <p>
+                Hello! My name is <span style="color: var(--primary-teal);">AD_AD</span> and I enjoy creating things
+                that live on the internet.
+                My interest in web development started back in 2020 when I decided to try editing
+                custom themes — turns out hacking together a custom button taught me
+                a lot about HTML & CSS!
+            </p>
+            <p>
+                Fast-forward to today, and I’ve had the privilege of working at an advertising agency,
+                a start-up, a huge corporation, and a student-led design studio. My main focus
+                these days is building accessible, inclusive products and digital experiences.
+            </p>
+            <p>Here are a few technologies I’ve been working with recently:</p>
+            <ul class="skills-list">
+                <li>JavaScript (ES6+)</li>
+                <li>React / Next.js</li>
+                <li>Node.js</li>
+                <li>Python (Flask)</li>
+                <li>TypeScript</li>
+                <li>Docker</li>
+            </ul>
+        </div>
+        <div class="about-image">
+            <div class="image-wrapper">
+                <img src="/static/images/profile.jpg" alt="AD_AD Profile"
+                    onerror="this.src='https://ui-avatars.com/api/?name=AD+AD&background=0a192f&color=008080&size=512';">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="reveal">
+    <div class="section-title">
+        <h2>Technical Expertise</h2>
+    </div>
+    <div class="expertise-grid">
+        <div class="expertise-card">
+            <div class="icon">💻</div>
+            <h3>Frontend Development</h3>
+            <p>Crafting responsive, high-performance user interfaces with modern frameworks and pixel-perfect CSS.</p>
+        </div>
+        <div class="expertise-card">
+            <div class="icon">⚙️</div>
+            <h3>Backend Engineering</h3>
+            <p>Building scalable server-side applications, robust APIs, and managing complex database architectures.</p>
+        </div>
+        <div class="expertise-card">
+            <div class="icon">🚀</div>
+            <h3>DevOps & Cloud</h3>
+            <p>Streamlining development workflows with containerization, CI/CD, and cloud infrastructure management.</p>
+        </div>
+    </div>
+</section>
+
+<button id="backToTop" title="Go to top">↑</button>
+
+<style>
+    .about-content {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 50px;
+        align-items: flex-start;
+    }
+
+    .about-text p {
+        margin-bottom: 20px;
+        color: var(--text-dim);
+    }
+
+    .skills-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(140px, 200px));
+        gap: 0 10px;
+        padding: 0;
+        margin: 20px 0 0 0;
+        list-style: none;
+    }
+
+    .skills-list li {
+        position: relative;
+        padding-left: 20px;
+        font-family: monospace;
+        font-size: 13px;
+        color: var(--accent-teal);
+        margin-bottom: 10px;
+    }
+
+    .skills-list li::before {
+        content: "▹";
+        position: absolute;
+        left: 0;
+        color: var(--primary-teal);
+    }
+
+    .image-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 300px;
+        border-radius: 4px;
+        background-color: var(--primary-teal);
+    }
+
+    .image-wrapper::after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 2px solid var(--primary-teal);
+        top: 20px;
+        left: 20px;
+        z-index: -1;
+        border-radius: 4px;
+        transition: var(--transition);
+    }
+
+    .image-wrapper:hover::after {
+        top: 15px;
+        left: 15px;
+    }
+
+    .image-wrapper img {
+        width: 100%;
+        border-radius: 4px;
+        filter: grayscale(100%) contrast(1);
+        mix-blend-mode: multiply;
+        transition: var(--transition);
+    }
+
+    .image-wrapper:hover img {
+        filter: none;
+        mix-blend-mode: normal;
+    }
+
+    .expertise-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .expertise-card {
+        background: var(--bg-card);
+        padding: 30px;
+        border-radius: 4px;
+        transition: var(--transition);
+    }
+
+    .expertise-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .expertise-card .icon {
+        font-size: 40px;
+        margin-bottom: 20px;
+    }
+
+    .expertise-card h3 {
+        margin-bottom: 15px;
+    }
+
+    .expertise-card p {
+        color: var(--text-dim);
+        font-size: 15px;
+    }
+
+    #backToTop {
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 99;
+        border: none;
+        outline: none;
+        background-color: var(--primary-teal);
+        color: white;
+        cursor: pointer;
+        padding: 15px;
+        border-radius: 50%;
+        font-size: 18px;
+        transition: var(--transition);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    #backToTop:hover {
+        background-color: var(--dark-teal);
+        transform: translateY(-5px);
+    }
+
+    @media (max-width: 768px) {
+        .about-content {
+            grid-template-columns: 1fr;
+        }
+
+        .about-image {
+            margin: 50px auto 0;
+            max-width: 250px;
+        }
+    }
+</style>
+
+<script>
+    const backToTopBtn = document.getElementById("backToTop");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+            backToTopBtn.style.display = "block";
+        } else {
+            backToTopBtn.style.display = "none";
+        }
+    };
+    backToTopBtn.onclick = function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+</script>
+{% endblock %}
